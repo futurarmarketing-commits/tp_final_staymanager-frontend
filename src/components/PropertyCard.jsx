@@ -1,20 +1,22 @@
 import { Link } from 'react-router-dom';
+import PropertyImage from './PropertyImage.jsx';
 import { formatPrice } from '../utils/format.js';
 
 export default function PropertyCard({ property }) {
   return (
-    <article className="card property-card">
-      <span className="badge">{property.category?.name}</span>
-      <h3>
-        <Link to={`/properties/${property._id}`}>{property.title}</Link>
-      </h3>
-      <p className="muted">{property.address}</p>
-      <div className="property-card-footer">
-        <span>
-          <strong>{formatPrice(property.pricePerNight)}</strong> / noche
-        </span>
-        <span className="muted">Hasta {property.capacity} huéspedes</span>
+    <Link to={`/properties/${property._id}`} className="property-card">
+      <div className="property-card-media">
+        <PropertyImage property={property} />
+        {property.category && <span className="image-badge">{property.category.name}</span>}
       </div>
-    </article>
+      <div className="property-card-body">
+        <h3>{property.title}</h3>
+        <p className="muted">{property.address}</p>
+        <p className="muted">Hasta {property.capacity} huéspedes</p>
+        <p className="property-card-price">
+          <strong>{formatPrice(property.pricePerNight)}</strong> noche
+        </p>
+      </div>
+    </Link>
   );
 }

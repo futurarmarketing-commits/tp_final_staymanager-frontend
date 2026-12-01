@@ -105,16 +105,24 @@ export default function ReservationForm({ property, initialValues, submitText, o
         />
       </FormField>
 
-      {nights > 0 && (
-        <p className="reservation-total">
-          {nights} {nights === 1 ? 'noche' : 'noches'} · Total estimado{' '}
-          <strong>{formatPrice(nights * property.pricePerNight)}</strong>
-        </p>
-      )}
-
-      <button type="submit" className="btn btn-primary" disabled={submitting}>
+      <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
         {submitting ? 'Guardando...' : submitText}
       </button>
+
+      {nights > 0 && (
+        <div className="price-breakdown">
+          <p>
+            <span>
+              {formatPrice(property.pricePerNight)} x {nights} {nights === 1 ? 'noche' : 'noches'}
+            </span>
+            <span>{formatPrice(nights * property.pricePerNight)}</span>
+          </p>
+          <p className="price-total">
+            <span>Total</span>
+            <span>{formatPrice(nights * property.pricePerNight)}</span>
+          </p>
+        </div>
+      )}
     </form>
   );
 }

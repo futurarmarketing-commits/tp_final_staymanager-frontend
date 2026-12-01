@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import PropertyImage from './PropertyImage.jsx';
 import { countNights, formatDate, formatPrice } from '../utils/format.js';
 
 const statusLabels = {
@@ -13,6 +14,7 @@ export default function ReservationItem({ reservation, showGuest = false, childr
 
   return (
     <article className="card reservation-item">
+      <PropertyImage property={property} className="reservation-thumb" />
       <div className="reservation-main">
         <div className="reservation-heading">
           <h3>

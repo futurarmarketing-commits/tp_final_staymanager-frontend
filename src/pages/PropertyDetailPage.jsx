@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { deleteProperty, getProperty } from '../api/propertyApi.js';
 import { createReservation } from '../api/reservationApi.js';
 import ReservationForm from '../components/ReservationForm.jsx';
+import PropertyImage from '../components/PropertyImage.jsx';
 import Loader from '../components/Loader.jsx';
 import Alert from '../components/Alert.jsx';
 import { formatPrice } from '../utils/format.js';
@@ -66,28 +67,44 @@ export default function PropertyDetailPage() {
   return (
     <section>
       <Link to="/" className="back-link">
-        ← Volver a las propiedades
+        ← Volver a los alojamientos
       </Link>
 
       <Alert type="success">{location.state?.message}</Alert>
       <Alert>{error}</Alert>
 
-      <div className="detail-layout">
-        <div className="card">
-          <Link to={`/categories/${property.category._id}`} className="badge">
-            {property.category.name}
-          </Link>
+      <div className="detail-header">
+        <div>
           <h1>{property.title}</h1>
-          <p className="muted">{property.address}</p>
+          <p className="muted">
+            {property.address} ·{' '}
+            <Link to={`/categories/${property.category._id}`}>{property.category.name}</Link>
+          </p>
+        </div>
+        {isOwner && (
+          <div className="actions">
+            <Link to={`/properties/${id}/edit`} className="btn btn-secondary">
+              Editar
+            </Link>
+            <button type="button" className="btn btn-danger" onClick={handleDelete} disabled={deleting}>
+              {deleting ? 'Eliminando...' : 'Eliminar'}
+            </button>
+          </div>
+        )}
+      </div>
 
+      <PropertyImage property={property} className="detail-image" />
+
+      <div className="detail-layout">
+        <div>
           <ul className="facts">
-            <li>
-              <span>Precio por noche</span>
-              <strong>{formatPrice(property.pricePerNight)}</strong>
-            </li>
             <li>
               <span>Capacidad</span>
               <strong>{property.capacity} huéspedes</strong>
+            </li>
+            <li>
+              <span>Categoría</span>
+              <strong>{property.category.name}</strong>
             </li>
             <li>
               <span>Publicada por</span>
@@ -95,23 +112,14 @@ export default function PropertyDetailPage() {
             </li>
           </ul>
 
-          <h2>Descripción</h2>
+          <h2>Acerca de este alojamiento</h2>
           <p className="description">{property.description}</p>
-
-          {isOwner && (
-            <div className="actions">
-              <Link to={`/properties/${id}/edit`} className="btn btn-secondary">
-                Editar
-              </Link>
-              <button type="button" className="btn btn-danger" onClick={handleDelete} disabled={deleting}>
-                {deleting ? 'Eliminando...' : 'Eliminar'}
-              </button>
-            </div>
-          )}
         </div>
 
-        <aside className="card">
-          <h2>Reservar</h2>
+        <aside className="booking-card">
+          <p className="booking-price">
+            <strong>{formatPrice(property.pricePerNight)}</strong> noche
+          </p>
           {!user && (
             <p className="muted">
               <Link to="/login" state={{ from: location.pathname }}>

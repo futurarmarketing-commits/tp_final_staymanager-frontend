@@ -21,6 +21,9 @@ export default function Navbar() {
     <header className="navbar">
       <div className="container navbar-content">
         <Link to="/" className="brand" onClick={closeMenu}>
+          <svg className="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 15.5 16 7l10 8.5V26h-7v-6h-6v6H6z" />
+          </svg>
           StayManager
         </Link>
 
@@ -36,7 +39,7 @@ export default function Navbar() {
 
         <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
           <NavLink to="/" end onClick={closeMenu}>
-            Propiedades
+            Alojamientos
           </NavLink>
           <NavLink to="/categories" onClick={closeMenu}>
             Categorías
@@ -50,8 +53,13 @@ export default function Navbar() {
               <NavLink to="/reservations" onClick={closeMenu}>
                 Reservas
               </NavLink>
-              <span className="nav-user">{user.name}</span>
-              <button type="button" className="btn btn-secondary btn-small" onClick={handleLogout}>
+              <span className="nav-user">
+                <span className="avatar" aria-hidden="true">
+                  {user.name.charAt(0).toUpperCase()}
+                </span>
+                {user.name}
+              </span>
+              <button type="button" className="btn btn-light btn-small" onClick={handleLogout}>
                 Salir
               </button>
             </>
@@ -60,7 +68,7 @@ export default function Navbar() {
               <NavLink to="/login" onClick={closeMenu}>
                 Ingresar
               </NavLink>
-              <Link to="/register" className="btn btn-primary btn-small" onClick={closeMenu}>
+              <Link to="/register" className="btn btn-light btn-small" onClick={closeMenu}>
                 Crear cuenta
               </Link>
             </>

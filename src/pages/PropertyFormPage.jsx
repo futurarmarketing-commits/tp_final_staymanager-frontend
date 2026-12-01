@@ -6,6 +6,7 @@ import { getCategories } from '../api/categoryApi.js';
 import FormField from '../components/FormField.jsx';
 import Loader from '../components/Loader.jsx';
 import Alert from '../components/Alert.jsx';
+import PropertyImage from '../components/PropertyImage.jsx';
 
 const emptyValues = {
   title: '',
@@ -14,6 +15,7 @@ const emptyValues = {
   pricePerNight: '',
   capacity: '',
   category: '',
+  imageUrl: '',
 };
 
 function validate(values) {
@@ -40,6 +42,9 @@ function validate(values) {
   }
   if (!values.category) {
     errors.category = 'Elegí una categoría';
+  }
+  if (values.imageUrl.trim() && !/^https?:\/\/\S+$/.test(values.imageUrl.trim())) {
+    errors.imageUrl = 'La URL tiene que empezar con http:// o https://';
   }
 
   return errors;
@@ -78,6 +83,7 @@ export default function PropertyFormPage() {
             pricePerNight: String(property.pricePerNight),
             capacity: String(property.capacity),
             category: property.category._id,
+            imageUrl: property.imageUrl || '',
           });
         }
       } catch (err) {
@@ -194,6 +200,30 @@ export default function PropertyFormPage() {
               />
             </FormField>
           </div>
+
+          <FormField
+            label="Foto (URL, opcional)"
+            htmlFor="imageUrl"
+            error={errors.imageUrl}
+            hint="Pegá la dirección de una imagen publicada en internet"
+          >
+            <input
+              id="imageUrl"
+              name="imageUrl"
+              type="url"
+              placeholder="https://..."
+              value={values.imageUrl}
+              onChange={handleChange}
+            />
+          </FormField>
+
+          {values.imageUrl.trim() && !errors.imageUrl && (
+            <PropertyImage
+              key={values.imageUrl}
+              property={{ title: values.title || 'Vista previa', imageUrl: values.imageUrl.trim() }}
+              className="image-preview"
+            />
+          )}
 
           <FormField label="Descripción" htmlFor="description" error={errors.description}>
             <textarea

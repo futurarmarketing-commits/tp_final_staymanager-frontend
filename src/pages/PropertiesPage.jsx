@@ -40,13 +40,51 @@ export default function PropertiesPage() {
 
   return (
     <section>
-      <div className="page-header">
-        <div>
-          <h1>Alojamientos</h1>
-          <p className="muted">Encontrá un lugar para tu próxima estadía.</p>
+      <div className="hero">
+        <div className="hero-content">
+          <h1>Encontrá tu próxima estadía</h1>
+          <p>Cabañas, departamentos y casas para todo tipo de viaje.</p>
+
+          <div className="search-box">
+            <label htmlFor="search">¿A dónde vas?</label>
+            <input
+              id="search"
+              type="search"
+              placeholder="Buscá por ciudad, provincia o nombre del alojamiento"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+          </div>
         </div>
+      </div>
+
+      <div className="chips" role="group" aria-label="Filtrar por categoría">
+        <button
+          type="button"
+          className={selectedCategory === '' ? 'chip active' : 'chip'}
+          onClick={() => setSelectedCategory('')}
+        >
+          Todas
+        </button>
+        {categories.map((category) => (
+          <button
+            key={category._id}
+            type="button"
+            className={selectedCategory === category._id ? 'chip active' : 'chip'}
+            onClick={() => setSelectedCategory(category._id)}
+          >
+            {category.name}
+          </button>
+        ))}
+      </div>
+
+      <div className="section-header">
+        <h2>
+          {filteredProperties.length}{' '}
+          {filteredProperties.length === 1 ? 'alojamiento' : 'alojamientos'}
+        </h2>
         {user && (
-          <Link to="/properties/new" className="btn btn-primary">
+          <Link to="/properties/new" className="btn btn-primary btn-small">
             Publicar propiedad
           </Link>
         )}
@@ -54,28 +92,6 @@ export default function PropertiesPage() {
 
       <Alert type="success">{location.state?.message}</Alert>
       <Alert>{error}</Alert>
-
-      <div className="filters">
-        <input
-          type="search"
-          placeholder="Buscar por nombre o ubicación"
-          aria-label="Buscar por nombre o ubicación"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
-        <select
-          aria-label="Filtrar por categoría"
-          value={selectedCategory}
-          onChange={(event) => setSelectedCategory(event.target.value)}
-        >
-          <option value="">Todas las categorías</option>
-          {categories.map((category) => (
-            <option key={category._id} value={category._id}>
-              {category.name}
-            </option>
-          ))}
-        </select>
-      </div>
 
       {loading && <Loader />}
 

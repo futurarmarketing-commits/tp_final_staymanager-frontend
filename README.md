@@ -20,7 +20,7 @@ Interfaz web de **StayManager**, una aplicación para gestionar alojamientos y r
 - Login y cierre de sesión. La sesión se mantiene al recargar la página.
 - Rutas protegidas: sin sesión, redirigen al login y, después de ingresar, vuelven a la página que se quería ver.
 - Si el token expira, la sesión se cierra automáticamente.
-- **Propiedades:** listado con búsqueda y filtro por categoría, detalle, publicación, edición y eliminación (solo el dueño ve los botones de editar y eliminar).
+- **Propiedades:** listado con buscador y filtro por categoría, detalle, publicación, edición y eliminación (solo el dueño ve los botones de editar y eliminar). Cada propiedad puede tener una foto opcional, cargada como URL; si no tiene o la imagen no carga, se muestra un fondo con la inicial del título.
 - **Categorías:** listado, detalle con las propiedades de esa categoría, creación, edición y eliminación.
 - **Reservas:** reserva desde el detalle de una propiedad con el total estimado, listado de reservas propias y recibidas, edición, cancelación y eliminación.
 - **Panel:** resumen con las propiedades publicadas y las próximas estadías.
