@@ -2,8 +2,9 @@
 
 Interfaz web de **StayManager**, una aplicación para gestionar alojamientos y reservas. Es el frontend del trabajo integrador final de la materia Full-Stack y consume la API del repositorio `tp_final_staymanager-backend`.
 
-- **Web desplegada:** _(completar con la URL pública)_
-- **API:** _(completar con la URL pública del backend)_
+- **Web desplegada:** https://staymanager-gc2j.onrender.com
+- **API:** https://staymanager-api.onrender.com/api
+- **Repositorio del backend:** https://github.com/futurarmarketing-commits/tp_final_staymanager-backend
 
 ## Tecnologías
 
@@ -94,12 +95,13 @@ npm run lint       # revisa el código con oxlint
 
 ## Despliegue
 
-Ejemplo con [Vercel](https://vercel.com):
+La aplicación está desplegada en [Render](https://render.com) como **Static Site**:
 
-1. Importar este repositorio como proyecto nuevo (Vercel detecta Vite automáticamente).
-2. Agregar la variable de entorno `VITE_API_URL` con la URL del backend desplegado, terminada en `/api`.
-3. Desplegar.
-
-El archivo `vercel.json` redirige todas las rutas a `index.html`, para que funcione recargar la página en rutas como `/properties/123` o abrir el enlace de verificación del email.
+1. Crear un **Static Site** a partir de este repositorio.
+2. Build command: `npm install && npm run build`. Publish directory: `dist`.
+3. Agregar la variable de entorno `VITE_API_URL` con la URL del backend desplegado, terminada en `/api`.
+4. En **Redirects/Rewrites**, agregar la regla: Source `/*`, Destination `/index.html`, Action **Rewrite**. Así funciona recargar la página en rutas como `/properties/123` o abrir el enlace de verificación del email.
 
 Después del despliegue, la URL del frontend se tiene que agregar en las variables `CORS_ORIGIN` y `FRONTEND_URL` del backend.
+
+El archivo `vercel.json` cumple la misma función que la regla de reescritura, por si se prefiere desplegar en [Vercel](https://vercel.com).
